@@ -100,3 +100,4 @@ export function updateThreats(world, player, threats, dt) {
     t.y = Math.max(40, Math.min(world.height - 40, t.y + t.vy * dt));
   }
 }
+

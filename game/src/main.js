@@ -32,16 +32,19 @@ function initGame() {
   const params = new URLSearchParams(window.location.search);
   const shot = params.get('shot');
   if (shot === 'day') {
-    world.timeOfDay = 0.28;
+    world.timeOfDay = 0.54; // Golden dusk transition showing rich world + campfire glow
     player.inv = { wood: 7, stone: 4, berries: 5, hide: 1 };
-    player.gatheredCount = 12;
-    player.craftedCount = 1;
-    world.structures.push({ id: 'fire-1', kind: 'campfire', x: player.x - 68, y: player.y + 38, radius: 20, hp: 60, fuel: 95 });
+    player.gatheredCount = 14;
+    player.craftedCount = 2;
+    player.swingTimer = 0.18;
+    player.aim = -0.3;
+    world.structures.push({ id: 'fire-1', kind: 'campfire', x: player.x - 72, y: player.y + 34, radius: 20, hp: 60, fuel: 95 });
+    world.structures.push({ id: 'wall-1', kind: 'palisade', x: player.x + 86, y: player.y - 38, radius: 24, hp: 90, fuel: 0 });
     const wolf = spawnThreat(world, player, 'stalker');
-    wolf.x = player.x + 195;
-    wolf.y = player.y - 75;
+    wolf.x = player.x + 175;
+    wolf.y = player.y - 60;
     threats.push(wolf);
-    addFloater(world, player.x - 10, player.y - 34, '+2 Wood', '#a3e635');
+    addFloater(world, player.x + 18, player.y - 34, '+2 Wood', '#a3e635');
   } else if (shot === 'night') {
     world.day = 2;
     world.timeOfDay = 0.76;
@@ -125,3 +128,4 @@ function frame(now) {
 
 initGame();
 requestAnimationFrame(frame);
+

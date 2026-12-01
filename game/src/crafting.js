@@ -61,3 +61,4 @@ export function performCraft(world, player, recipeId) {
   sfx.craft();
   return true;
 }
+

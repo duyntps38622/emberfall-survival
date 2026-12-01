@@ -37,3 +37,4 @@ export const sfx = {
   hurt: () => playTone(110, 0.14, 'sawtooth', 0.09),
   snarl: () => playTone(92, 0.16, 'sawtooth', 0.05),
 };
+

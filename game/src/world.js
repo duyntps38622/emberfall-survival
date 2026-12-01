@@ -104,3 +104,4 @@ export function updateWorld(world, dt) {
 export function addFloater(world, x, y, text, color = '#fbbf24') {
   world.floaters.push({ x, y, text, color, life: 1.0 });
 }
+

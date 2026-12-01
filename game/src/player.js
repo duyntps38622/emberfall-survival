@@ -121,3 +121,4 @@ export function updatePlayer(world, player, input, threats, dt) {
     player.hp = Math.max(0, player.hp - dt * 4.5);
   }
 }
+

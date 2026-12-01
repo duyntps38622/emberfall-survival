@@ -41,3 +41,4 @@ const dossier = buildDossier(out, caps);
 writeFileSync(join(out, 'dossier.json'), dossier, { mode: 0o644 });
 chmodSync(join(out, 'dossier.json'), 0o644);
 process.stdout.write(`emberfall: wrote dossier.json (${Buffer.byteLength(dossier)} bytes) to ${out}\n`);
+

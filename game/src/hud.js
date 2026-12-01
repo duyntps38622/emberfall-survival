@@ -61,3 +61,4 @@ export function renderHud(hudEl, world, player, onRestart) {
     end.querySelector('#btn-restart')?.addEventListener('click', onRestart);
   }
 }
+
