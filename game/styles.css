@@ -1,0 +1,175 @@
+:root {
+  --ink: #eef2f7;
+  --muted: #94a3b8;
+  --panel: rgba(13, 18, 28, 0.86);
+  --border: rgba(148, 163, 184, 0.24);
+  --amber: #f59e0b;
+  --crimson: #ef4444;
+  --emerald: #10b981;
+  --sky: #38bdf8;
+  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; user-select: none; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #070a10;
+  color: var(--ink);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: crosshair;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.vitals-card, .clock-card, .inv-card, .craft-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.vitals-card { min-width: 248px; }
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bar-row:last-child { margin-bottom: 0; }
+
+.bar-track {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill { height: 100%; border-radius: 999px; transition: width 0.12s; }
+.fill-hp { background: linear-gradient(90deg, #dc2626, #f87171); }
+.fill-hunger { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.fill-warmth { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+.clock-card {
+  text-align: right;
+  font-family: var(--mono);
+}
+
+.clock-day { font-size: 15px; font-weight: 700; color: var(--amber); }
+.clock-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.hud-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.inv-grid {
+  display: flex;
+  gap: 8px;
+}
+
+.slot {
+  background: rgba(8, 12, 20, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-width: 72px;
+  text-align: center;
+}
+
+.slot-name { font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+.slot-qty { font-size: 16px; font-weight: 700; font-family: var(--mono); margin-top: 2px; }
+
+.craft-row { display: flex; gap: 8px; }
+
+.craft-btn {
+  background: rgba(15, 23, 36, 0.9);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 11px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font);
+  min-width: 122px;
+}
+.craft-btn.ready { border-color: rgba(245, 158, 11, 0.65); }
+.craft-btn:hover.ready { background: rgba(245, 158, 11, 0.16); }
+.craft-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.craft-title { font-size: 12px; font-weight: 700; }
+.craft-cost { font-size: 10px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+
+.overlay-end {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 9, 15, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.end-box {
+  background: #0e1522;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 14px;
+  padding: 24px 30px;
+  text-align: center;
+  max-width: 400px;
+}
+.end-box h2 { margin: 0 0 8px; font-size: 24px; color: #f87171; }
+.end-box p { margin: 4px 0; color: var(--muted); font-size: 13px; }
+.btn-restart {
+  margin-top: 14px;
+  background: var(--amber);
+  color: #090d14;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
